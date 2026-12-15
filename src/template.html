@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#24472f">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="在苔枝上遇见布偶猫糯米。摸摸它，陪它扑蝶、踩奶，让它在林间打个盹。">
+<title>01 Ragdoll · 林间的糯米</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M7 31 9 4 26 15H38L55 4 57 31C66 66-2 66 7 31' fill='%23fcf2e3'/%3E%3Cg fill='%233a5263'%3E%3Ccircle cx='21' cy='31' r='5'/%3E%3Ccircle cx='43' cy='31' r='5'/%3E%3C/g%3E%3Cpath d='M27 40H37L32 45Z' fill='%23c47e79'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+<!--NOTICE-->
+</head>
+<body data-stage="paper">
+<canvas id="forest" aria-hidden="true"></canvas>
+<canvas id="view" role="img" aria-label="一只蓝眼睛的布偶猫趴在长满苔藓的树枝上。可直接轻触耳朵、脸颊、背、尾巴或爪子，或使用下方动作按钮。"></canvas>
+<canvas id="edge" aria-hidden="true"></canvas>
+<header><h1>01 RAGDOLL</h1><p>布偶猫 · 糯米　/　NUOMI</p>
+<div class="study">
+ <button type="button" id="replay" title="重播开场 (I)"><svg viewBox="0 0 24 24"><path d="M4 10a8.35 8.35 0 1 1 1.91 8M4 4.6V10h5.4M11 9l4 3-4 3Z"/></svg><span>重播开场</span></button>
+ <button type="button" id="ink" title="线稿 / 实景 (B)" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m3.2 7.2 8.8-5 8.8 5v9.6L12 21.8l-8.8-5Z M12 21V11.8m-8.8-4.6L12 12l8.8-4.8M12 2.2l-2.5 8.4m0 0 11.3 6.2"/></svg><span>线稿</span></button>
+</div>
+<p id="chapter" aria-live="polite">苔枝 · 起稿</p></header>
+<div id="intro-actions">
+ <button type="button" id="hold">保留线稿</button>
+ <button type="button" id="skip">跳过开场<svg viewBox="0 0 24 24"><path d="m5 5 10 7L5 19ZM19 5v14"/></svg></button>
+</div>
+<div class="tools">
+ <button id="reset" type="button" title="回到正面 (R)" aria-label="回到正面"><svg viewBox="0 0 24 24"><path d="M4 10a8.35 8.35 0 1 1 1.91 8M4 4.6V10h5.4"/></svg></button>
+ <button id="sound" type="button" title="开启声音 (M)" aria-label="开启声音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4.5v15L7 15H3Z"/><path class="off" d="m16.5 9.5 5 5m0-5-5 5"/><path class="on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button>
+ <button id="settings" type="button" aria-expanded="false" aria-controls="options" title="偏好与操作说明" aria-label="偏好与操作说明"><svg viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg></button>
+ <button id="clean" type="button" title="全屏欣赏 (F)" aria-pressed="false" aria-label="全屏欣赏"><svg viewBox="0 0 24 24"><path class="off" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><path class="on" d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></svg></button>
+</div>
+<section id="options" aria-labelledby="settings-title" hidden>
+ <div class="row"><strong id="settings-title">林间偏好</strong><button id="close" title="关闭" aria-label="关闭偏好">×</button></div>
+ <label class="row"><span>减少动态</span><input type="checkbox" id="reduce"></label>
+ <label class="row" id="zoomrow"><span>镜头远近</span><input type="range" min="78" max="145" value="100" id="zoom" aria-label="镜头远近"></label>
+ <p id="manual">直接点耳朵、脸颊、背、爪子或尾巴。拖动任意位置环视，滚轮或双指缩放。选中「扑蝶」后，移动手指或鼠标引它伸爪。</p>
+ <p id="keyboard">数字 1–5 切换动作，方向键转动视角。空格摸摸，R 回正，I 重播开场，B 切换线稿，F 全屏，M 声音，Esc 退出。</p>
+</section>
+<div id="loading"><i></i>正在准备模型</div>
+<footer>
+ <div id="hint" aria-live="polite" role="status">点一下耳朵、脸颊、后背或尾巴 · 拖动环视</div>
+ <nav aria-label="和糯米互动">
+  <button type="button" data-act="pet" aria-pressed="false" title="摸摸 (1 / 空格)"><svg viewBox="0 0 24 24"><path d="M7.5 11V6a1.6 1.6 0 0 1 3.2 0v4m0-4V4.3a1.6 1.6 0 0 1 3.2 0V10m0-4a1.6 1.6 0 0 1 3.2 0v5m0-2a1.6 1.6 0 0 1 3.2 0v5c0 5-3 7.5-7.2 7.5-2.3 0-4.7-1.6-6-3.6L3.5 12a1.65 1.65 0 0 1 2.8-1.75l1.2 1.53V10"/></svg><span>摸摸</span></button>
+  <button type="button" data-act="play" aria-pressed="false" title="扑蝶 (2)"><svg viewBox="0 0 24 24"><path d="M12 12C9 6 2 1 2 7c0 3 1.8 5.6 5 6.1-4.3.9-4.1 6.9.1 6.9 2.3 0 4.4-2.6 4.9-6.8.5 4.2 2.6 6.8 4.9 6.8 4.2 0 4.4-6 .1-6.9 3.2-.5 5-3.1 5-6.1 0-6-7-1-10 5ZM12 11c0-3 0-5-2-7m2 7c0-3 0-5 2-7"/></svg><span>扑蝶</span></button>
+  <button type="button" data-act="knead" aria-pressed="false" title="踩奶 (3)"><svg viewBox="0 0 24 24"><ellipse cx="4.3" cy="9" rx="1.9" ry="2.4" transform="rotate(-22 4.3 9)"/><ellipse cx="9.4" cy="5.5" rx="1.9" ry="2.6"/><ellipse cx="14.8" cy="5.5" rx="1.9" ry="2.6"/><ellipse cx="19.7" cy="9" rx="1.9" ry="2.4" transform="rotate(22 19.7 9)"/><path d="M5 17c0-2 1.3-2.6 2.7-4.1 1.5-1.6 2.1-2.9 4.3-2.9s2.8 1.3 4.3 2.9C17.7 14.4 19 15 19 17c0 2.2-1.7 3.5-3.5 3.5-1.2 0-2.4-.8-3.5-.8s-2.3.8-3.5.8C6.7 20.5 5 19.2 5 17Z"/></svg><span>踩奶</span></button>
+  <button type="button" data-act="stretch" aria-pressed="false" title="伸懒腰 (4)"><svg viewBox="0 0 24 24"><path d="m2.5 18.6 4.4-1.4 3.9-2.7c1.6-1.2 2.9-5.2 6-5.2 3.2 0 4.2 2.8 3.4 5.3l-1.3 4.6h-3.1l.8-3.4M4 19.6h5l3-2.4 3.4 1.2M19 10c3-4-1.2-6.1-3-4.5"/><path d="M3.7 13.5 3.2 9l2.4.7 2.1-1.4 1 3.8c.2 2.4-4.2 3.4-5 1.4Z"/></svg><span>伸懒腰</span></button>
+  <button type="button" data-act="nap" aria-pressed="false" title="打盹 (5)"><svg viewBox="0 0 24 24"><path d="M19.4 16.4a8.65 8.65 0 0 1-12-12 8.66 8.66 0 1 0 12 12Z"/><path d="M16.5 3.6c0 2.8 1.4 4.2 4.1 4.2-2.7 0-4.1 1.4-4.1 4.2 0-2.8-1.4-4.2-4.1-4.2 2.7 0 4.1-1.4 4.1-4.2Z"/></svg><span>打盹</span></button>
+ </nav>
+</footer>
+<noscript>请在浏览器中允许 JavaScript，才能与糯米互动。</noscript>
+<script>/*APP*/</script>
+</body>
+</html>
